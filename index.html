@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,6 +110,14 @@ th { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums; 
 
 footer { text-align: center; color: var(--slate); font-size: 0.85rem; margin-top: 28px; }
 
+.theme-toggle {
+  font: 300 0.9rem/1.4 var(--font-body); color: var(--ink); background: none; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 20px; padding: 3px 14px; margin-left: 6px;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 /* Hover interactions */
 .topbar a { position: relative; transition: transform 0.3s ease, color 0.3s ease; }
 .topbar a::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px; background: var(--accent); transition: width 0.3s ease; }
@@ -153,8 +161,22 @@ footer { text-align: center; color: var(--slate); font-size: 0.85rem; margin-top
   <nav aria-label="Sections">
     <a href="#about">about</a>
     <a href="#publications">publications</a>
+    <button type="button" id="theme-toggle" class="theme-toggle">Dark mode</button>
   </nav>
 </header>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-toggle'), saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  function apply(t) { root.setAttribute('data-theme', t); btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; }
+  apply(saved === 'dark' ? 'dark' : 'light');
+  btn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+})();
+</script>
 
 <div class="outer">
 <main class="panel">
