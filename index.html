@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adar Elad</title>
+<meta name="description" content="Adar Elad - MSc student in Computer Science at Tel-Aviv University">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b84c4'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='white'%3EAE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,500;0,700;1,300;1,700&display=swap">
+<style>
+/* Layout: fixed top bar with right-aligned menu; one wide white panel; centered name; bio left with photo right; centered icon tiles; papers as shadowed cards (teaser left, text right) under ruled year headings. */
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --ink: #000000;
+  --slate: #2c3e50;
+  --line: #e8e8e8;
+  --accent: #0b84c4;
+  --on-accent: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --font-body: "Roboto", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-head: Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161b; --panel: #1a2027; --ink: #eef1f4; --slate: #b9c6d3; --line: #2e3742;
+    --accent: #58b7ea; --on-accent: #0c1318; --shadow: rgba(0, 0, 0, 0.55); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161b; --panel: #1a2027; --ink: #eef1f4; --slate: #b9c6d3; --line: #2e3742;
+  --accent: #58b7ea; --on-accent: #0c1318; --shadow: rgba(0, 0, 0, 0.55); color-scheme: dark;
+}
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+body { background: var(--bg); color: var(--ink); font: 300 1rem/1.5 var(--font-body); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.topbar {
+  position: fixed; inset: 0 0 auto; z-index: 20; background: var(--panel);
+  box-shadow: 0 1px 4px var(--shadow);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.topbar nav {
+  max-width: 1160px; margin-inline: auto; min-height: 56px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.topbar a { color: var(--ink); }
+.topbar a:hover { color: var(--accent); text-decoration: none; }
+
+.outer {
+  padding-block: 72px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.panel {
+  max-width: 1160px; margin-inline: auto; background: var(--panel);
+  border-radius: 20px; box-shadow: 0 10px 30px var(--shadow);
+  padding: 24px 25px 40px;
+}
+h1 { font: 700 2.625rem/1.1 var(--font-head); text-align: center; margin: 0 0 40px; letter-spacing: -0.01em; text-wrap: balance; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; align-items: start; }
+.about-text { min-width: 0; }
+.about-text p { margin: 0 0 10px; }
+.photo {
+  aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; box-sizing: border-box; max-width: 100%; border-radius: 20px; background: var(--line);
+  box-shadow: 0 10px 30px var(--shadow); border: 5px solid var(--panel);
+  display: grid; place-items: center; color: var(--slate); font-size: 0.9rem;
+}
+.icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; list-style: none; padding: 0; margin: 28px 0 0; }
+.icons li > * { width: 52px; height: 52px; display: block; }
+.icons a:hover { text-decoration: none; filter: brightness(1.1); }
+.icons svg { width: 100%; height: 100%; display: block; fill: var(--accent); }
+.draft-note { text-align: center; font-size: 0.85rem; color: var(--slate); margin: 22px 0 0; }
+
+.sec { font: 700 1.5rem/1.3 var(--font-head); margin: 48px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.year { font: 700 1.5rem/1.3 var(--font-head); color: var(--slate); margin: 36px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
+
+.papers { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 25px; }
+.paper {
+  display: grid; grid-template-columns: 345px minmax(0, 1fr); gap: 12px; align-items: center;
+  padding: 22px 25px 22px 28px; border-radius: 15px; box-shadow: 0 0 14px var(--shadow);
+}
+.paper .teaser { width: 100%; height: auto; display: block; border-radius: 10px; background: #fff; }
+.paper-body { min-width: 0; }
+.paper h3 { font: 500 1rem/1.5 var(--font-body); margin: 0; }
+.paper h3 a { color: var(--ink); }
+.authors { margin: 0; }
+.authors a { color: var(--ink); border-bottom: 1px dashed var(--accent); }
+.authors a:hover { text-decoration: none; color: var(--accent); }
+.venue { margin: 0; font-weight: 700; font-style: italic; color: var(--accent); }
+.paper-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 2px; padding-left: 2px; }
+.paper-links > * {
+  font: 400 1rem/1.5 var(--font-head); color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 20px; padding: 1px 12px;
+}
+.paper-links a:hover { text-decoration: none; background: var(--ink); color: var(--panel); }
+
+.table-wrap { margin: 20px 25px 0; border-radius: 15px; box-shadow: 0 0 14px var(--shadow); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px; border-top: 1px solid var(--line); font-weight: 300; }
+tr:first-child th, tr:first-child td { border-top: 0; }
+th { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums; width: 1%; }
+
+footer { text-align: center; color: var(--slate); font-size: 0.85rem; margin-top: 28px; }
+
+/* Hover interactions */
+.topbar a { position: relative; transition: transform 0.3s ease, color 0.3s ease; }
+.topbar a::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px; background: var(--accent); transition: width 0.3s ease; }
+.topbar a:hover { transform: translateY(-2px); }
+.topbar a:hover::after { width: 100%; }
+.photo { transition: transform 0.3s ease; }
+.photo:hover { transform: scale(1.05); }
+.icons li > * { transition: opacity 0.3s ease, transform 0.3s ease; }
+.icons a:hover { opacity: 0.7; filter: none; transform: translateY(-2px); }
+.paper { border-left: 4px solid transparent; padding-left: 24px; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.paper:hover { transform: translateY(-5px); box-shadow: 0 15px 35px var(--shadow); border-left-color: var(--accent); }
+.paper h3 a { transition: color 0.3s ease; }
+.paper:hover h3 a { color: var(--accent); }
+.paper > a { display: block; transition: transform 0.3s ease; }
+.paper > a:hover { transform: scale(1.05); }
+.authors a:hover { border-bottom-style: solid; }
+.paper-links > * { transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.paper-links a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--shadow); background: none; color: var(--accent); border-color: var(--accent); }
+.panel { animation: fadeInUp 0.8s ease-out; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .topbar a, .photo, .icons li > *, .paper, .paper > a, .paper-links > * { transition: none; }
+  .topbar a:hover, .photo:hover, .icons a:hover, .paper:hover, .paper > a:hover, .paper-links a:hover { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .photo { order: -1; width: 200px; margin-inline: auto; }
+  .paper { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .panel { padding: 20px 16px 32px; }
+  .table-wrap { margin-inline: 0; }
+  h1 { font-size: 2.1rem; margin-bottom: 28px; }
+  .topbar nav { justify-content: center; }
+}
+</style>
+<style>body { margin: 0; } img { max-width: 100%; }</style>
+</head>
+<body>
+<header class="topbar">
+  <nav aria-label="Sections">
+    <a href="#about">about</a>
+    <a href="#publications">publications</a>
+  </nav>
+</header>
+
+<div class="outer">
+<main class="panel">
+  <h1 id="about">Adar Elad</h1>
+
+  <div class="about">
+    <div class="about-text">
+      <p>I'm an MSc student in Computer Science at <a href="https://www.tau.ac.il/">Tel-Aviv University</a>, supervised by <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>. Before that I completed my BSc in Computer Engineering at the <a href="https://www.technion.ac.il/">Technion</a>.</p>
+      <p>My research is in machine learning and computer vision, with a focus on generative models. I'm especially interested in building new ways to create and edit visual content.</p>
+      <ul class="icons" aria-label="Profiles">
+        <li><a href="mailto:elad.research@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 -1408 1536 1536" aria-hidden="true"><path transform="scale(1,-1)" d="M1248 1408Q1367 1408 1451.5 1323.5Q1536 1239 1536 1120V160Q1536 41 1451.5 -43.5Q1367 -128 1248 -128H288Q169 -128 84.5 -43.5Q0 41 0 160V1120Q0 1239 84.5 1323.5Q169 1408 288 1408ZM1280 352V788Q1249 753 1216 733Q1182 711 1083.5 648.0Q985 585 932 549Q834 480 768 480Q702 480 604 549Q558 581 462.5 641.5Q367 702 320 734Q308 742 287.0 761.0Q266 780 256 788V352Q256 312 284.0 284.0Q312 256 352 256H1184Q1224 256 1252.0 284.0Q1280 312 1280 352ZM1280 925Q1280 966 1252.5 995.0Q1225 1024 1184 1024H352Q312 1024 284.0 996.0Q256 968 256 928Q256 891 286.5 851.5Q317 812 354 787Q401 755 491.5 698.0Q582 641 621 615Q624 613 638.0 603.5Q652 594 659.0 589.5Q666 585 680.0 576.5Q694 568 703.5 563.5Q713 559 725.0 554.0Q737 549 747.5 546.5Q758 544 768.0 544.0Q778 544 788.5 546.5Q799 549 811.0 554.0Q823 559 832.5 563.5Q842 568 856.0 576.5Q870 585 877.0 589.5Q884 594 898.0 603.5Q912 613 915 615L1182 789Q1217 812 1248.5 851.5Q1280 891 1280 925Z"/></svg></a></li>
+        <li><a href="https://scholar.google.com/citations?user=Hj7luAsAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 -416 448 448" aria-hidden="true"><path transform="scale(1,-1)" d="M48 416H400Q420 416 434.0 402.0Q448 388 448 368V16Q448 -4 434.0 -18.0Q420 -32 400 -32H48Q28 -32 14.0 -18.0Q0 -4 0 16V368Q0 388 14.0 402.0Q28 416 48 416ZM189 352 81 258H152Q152 256 152 253Q152 227 170.0 210.0Q188 193 215 193Q221 193 227 194Q223 186 223 179Q223 166 234 152Q185 149 162 135Q149 126 141.0 114.0Q133 102 133 87Q133 75 138.5 65.5Q144 56 152.0 50.0Q160 44 171.0 39.5Q182 35 193.0 33.5Q204 32 214 32Q231 32 248.0 36.5Q265 41 280.0 49.5Q295 58 304.0 72.5Q313 87 313 105Q313 119 307.5 130.5Q302 142 294 149Q286 156 278 162Q270 168 264.0 174.5Q258 181 258.0 187.0Q258 193 262.5 199.0Q267 205 273.0 210.0Q279 215 285.5 221.5Q292 228 296.5 238.5Q301 249 301 262Q301 278 294 289Q294 290 293.5 290.5Q293 291 293 292L340 331V316Q335 316 335 308V200Q335 191 344 191H347Q356 191 356 200V308Q356 316 350 316V339L367 352ZM220 314Q235 314 246.5 301.0Q258 288 262.5 272.5Q267 257 267 243Q267 226 258.0 215.0Q249 204 232 204Q218 204 206.5 216.0Q195 228 190.0 243.0Q185 258 185 272Q185 290 194.0 302.0Q203 314 220 314ZM239 142Q244 142 247 141Q248 141 254.0 136.5Q260 132 261.0 131.0Q262 130 267.5 126.0Q273 122 274 120Q277 117 280 114Q283 109 284 106Q286 102 287 99Q288 94 288 90Q288 69 271.5 58.5Q255 48 233 48Q221 48 210 51Q199 54 189.0 59.0Q179 64 173.0 73.5Q167 83 167 96Q167 109 174.0 118.5Q181 128 192.0 132.5Q203 137 215.0 139.5Q227 142 239 142Z"/></svg></a></li>
+        <li><a href="https://github.com/adare-dotcom" title="GitHub" aria-label="GitHub"><svg viewBox="0 -1408 1536 1536" aria-hidden="true"><path transform="scale(1,-1)" d="M519 336Q523 342 516 349Q507 356 502 351Q498 345 505 338Q514 331 519 336ZM491 377Q486 384 479 381Q473 377 479 369Q486 361 491 364Q497 368 491 377ZM450 417Q452 421 445 425Q438 427 437 423Q434 418 441 415Q449 413 450 417ZM471 394Q473 395 472.5 398.5Q472 402 469 404Q463 411 459.0 407.0Q455 403 460 396Q466 390 471 394ZM557 319Q559 326 548 330Q539 333 535 326Q533 319 544 315Q553 312 557 319ZM587 324Q577 324 577.0 316.0Q577 308 588.0 308.0Q599 308 599.0 316.0Q599 324 587 324ZM638 323Q636 330 625.0 328.0Q614 326 616 319Q618 311 628.0 313.0Q638 315 638 323ZM1280 640Q1280 852 1130.0 1002.0Q980 1152 768.0 1152.0Q556 1152 406.0 1002.0Q256 852 256 640Q256 473 354.0 339.5Q452 206 606 154Q624 151 632.5 159.0Q641 167 641 179Q641 231 640 274Q634 273 624.5 271.5Q615 270 589.0 269.5Q563 269 541.0 273.5Q519 278 497.5 293.5Q476 309 468 335Q445 394 411 409Q409 410 406.5 412.5Q404 415 398.5 420.5Q393 426 391.5 430.0Q390 434 395.5 437.5Q401 441 415 441Q421 441 430.0 439.0Q439 437 460.0 423.5Q481 410 493 388Q509 360 530.5 346.0Q552 332 574.0 332.0Q596 332 612.0 335.5Q628 339 642 345Q649 392 675 414Q626 420 589.0 432.5Q552 445 516.0 471.5Q480 498 460.5 547.5Q441 597 441 667Q441 746 494 804Q470 866 499 940Q518 946 553.5 932.5Q589 919 614 903L640 887Q698 904 768.0 904.0Q838 904 896 887Q907 894 924.5 905.0Q942 916 980.0 931.0Q1018 946 1037 940Q1066 866 1042 804Q1095 746 1095 667Q1095 610 1081.0 566.5Q1067 523 1045.5 496.5Q1024 470 992.0 452.0Q960 434 929.5 426.0Q899 418 861 414Q896 383 896 319Q896 279 895.5 230.0Q895 181 895 179Q895 167 903.5 159.0Q912 151 930 154Q1084 206 1182.0 339.5Q1280 473 1280 640ZM1536 1120V160Q1536 41 1451.5 -43.5Q1367 -128 1248 -128H288Q169 -128 84.5 -43.5Q0 41 0 160V1120Q0 1239 84.5 1323.5Q169 1408 288 1408H1248Q1367 1408 1451.5 1323.5Q1536 1239 1536 1120Z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/adar-elad-299743217/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 -1408 1536 1536" aria-hidden="true"><path transform="scale(1,-1)" d="M237 122H468V816H237ZM483 1030Q482 1082 447.0 1116.0Q412 1150 354.0 1150.0Q296 1150 259.5 1116.0Q223 1082 223 1030Q223 979 258.5 944.5Q294 910 351 910H352Q411 910 447.0 944.5Q483 979 483 1030ZM1068 122H1299V520Q1299 674 1226.0 753.0Q1153 832 1033 832Q897 832 824 715H826V816H595Q598 750 595 122H826V510Q826 548 833 566Q848 601 878.0 625.5Q908 650 952 650Q1068 650 1068 493ZM1536 1120V160Q1536 41 1451.5 -43.5Q1367 -128 1248 -128H288Q169 -128 84.5 -43.5Q0 41 0 160V1120Q0 1239 84.5 1323.5Q169 1408 288 1408H1248Q1367 1408 1451.5 1323.5Q1536 1239 1536 1120Z"/></svg></a></li>
+        <li><a href="https://x.com/EladAdar" title="X" aria-label="X"><svg viewBox="0 -1408 1536 1536" aria-hidden="true"><path transform="scale(1,-1)" d="M1280 926Q1224 901 1159 892Q1227 932 1252 1009Q1187 971 1118 958Q1057 1024 965 1024Q878 1024 816.5 962.5Q755 901 755 814Q755 785 760 766Q631 773 518.0 831.0Q405 889 326 986Q297 936 297 880Q297 766 388 705Q341 706 288 731V729Q288 654 338.0 595.5Q388 537 461 523Q432 515 410 515Q397 515 371 519Q392 456 445.5 415.0Q499 374 567 373Q451 283 306 283Q280 283 256 286Q404 192 578 192Q690 192 788.0 227.5Q886 263 956.0 322.5Q1026 382 1076.5 459.5Q1127 537 1151.5 621.5Q1176 706 1176 790Q1176 808 1175 817Q1238 862 1280 926ZM1536 1120V160Q1536 41 1451.5 -43.5Q1367 -128 1248 -128H288Q169 -128 84.5 -43.5Q0 41 0 160V1120Q0 1239 84.5 1323.5Q169 1408 288 1408H1248Q1367 1408 1451.5 1323.5Q1536 1239 1536 1120Z"/></svg></a></li>
+      </ul>
+    </div>
+    <img class="photo" alt="Adar Elad" width="520" height="650" src="assets/img/profile.jpg">
+  </div>
+
+  <h2 class="sec" id="publications">Publications</h2>
+
+  <p class="year">2026</p>
+  <ul class="papers">
+    <li class="paper">
+      <a href="https://arxiv.org/abs/2611.39906"><img class="teaser" alt="Plot of alignment gain against perception cost, with the CFG sampler curve below the boundary of what is possible and zebra samples at increasing guidance scales" width="760" height="605" src="assets/img/cfg_tradeoff.jpg"></a>
+      <div class="paper-body">
+        <h3><a href="https://arxiv.org/abs/2611.39906">Perception-Alignment Tradeoff in CFG Based Sampling</a></h3>
+        <p class="authors"><a href="https://galmetzer.github.io/">Gal Metzer</a>, Adar Elad, <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>, <a href="https://www.giryes.sites.tau.ac.il/">Raja Giryes</a></p>
+        <p class="venue">Preprint, 2026</p>
+        <div class="paper-links"><a href="https://arxiv.org/abs/2611.39906">paper</a></div>
+      </div>
+    </li>
+    <li class="paper">
+      <a href="https://adare-dotcom.github.io/OpenForm/"><img class="teaser" alt="Geometric styles transferred from glyph sketches to new forms" width="760" height="401" src="assets/img/open_form.jpg"></a>
+      <div class="paper-body">
+        <h3><a href="https://adare-dotcom.github.io/OpenForm/">Open-Form Geometric Style Transfer</a></h3>
+        <p class="authors">Adar Elad, <a href="https://galmetzer.github.io/">Gal Metzer</a>, <a href="https://omer11a.github.io/">Omer Dahary</a>, Min Lu, <a href="https://danielcohenor.com/">Daniel Cohen-Or</a></p>
+        <p class="venue">Preprint, 2026</p>
+        <div class="paper-links"><a href="https://arxiv.org/abs/2610.26820">paper</a><a href="https://adare-dotcom.github.io/OpenForm/">page</a></div>
+      </div>
+    </li>
+  </ul>
+
+  <p class="year">2019</p>
+  <ul class="papers">
+    <li class="paper">
+      <a href="https://openaccess.thecvf.com/content_ICCVW_2019/html/SDL-CV/Elad_Direct_Validation_of_the_Information_Bottleneck_Principle_for_Deep_Nets_ICCVW_2019_paper.html"><img class="teaser" alt="Two scatter plots of learned features colored by class, scattered on the left and in tight clusters on the right" width="760" height="252" src="assets/img/information_bottleneck.jpg"></a>
+      <div class="paper-body">
+        <h3><a href="https://openaccess.thecvf.com/content_ICCVW_2019/html/SDL-CV/Elad_Direct_Validation_of_the_Information_Bottleneck_Principle_for_Deep_Nets_ICCVW_2019_paper.html">Direct Validation of the Information Bottleneck Principle for Deep Nets</a></h3>
+        <p class="authors">Adar Elad, Doron Haviv, Yochai Blau, Tomer Michaeli</p>
+        <p class="venue">ICCV Workshop, 2019</p>
+        <div class="paper-links"><a href="https://openaccess.thecvf.com/content_ICCVW_2019/html/SDL-CV/Elad_Direct_Validation_of_the_Information_Bottleneck_Principle_for_Deep_Nets_ICCVW_2019_paper.html">paper</a></div>
+      </div>
+    </li>
+  </ul>
+
+  <footer>© 2026 Adar Elad</footer>
+</main>
+</div>
+</body>
+</html>
